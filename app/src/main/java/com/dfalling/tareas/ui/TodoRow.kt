@@ -47,6 +47,7 @@ fun TodoRow(
 ) {
     val overdue = Tabs.isOverdue(todo, today)
     val toggleComplete = stringResource(R.string.toggle_complete)
+    val completeTick = rememberCompleteTick()
     Row(
         modifier =
             modifier
@@ -57,7 +58,10 @@ fun TodoRow(
     ) {
         Checkbox(
             checked = todo.completed,
-            onCheckedChange = { onToggleComplete() },
+            onCheckedChange = {
+                completeTick()
+                onToggleComplete()
+            },
             modifier =
                 Modifier
                     .padding(end = 4.dp)

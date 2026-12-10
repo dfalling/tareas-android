@@ -109,6 +109,8 @@ fun TodoSheet(
     val keyboard = LocalSoftwareKeyboardController.current
     val titleFocusRequester = remember { FocusRequester() }
     val sheetState = rememberModalBottomSheetState()
+    val completeTick = rememberCompleteTick()
+    val saveTick = rememberSaveTick()
 
     if (!editing) {
         LaunchedEffect(Unit) {
@@ -185,6 +187,7 @@ fun TodoSheet(
                 if (editing && onToggleComplete != null) {
                     FilledTonalButton(
                         onClick = {
+                            completeTick()
                             completed = !completed
                             onToggleComplete(completed)
                         },
@@ -197,7 +200,10 @@ fun TodoSheet(
                 }
                 Button(
                     enabled = title.isNotBlank(),
-                    onClick = { onSave(title.trim(), notes.ifBlank { null }, dueDate) },
+                    onClick = {
+                        saveTick()
+                        onSave(title.trim(), notes.ifBlank { null }, dueDate)
+                    },
                     modifier = Modifier.weight(1f),
                 ) {
                     Text(stringResource(R.string.save))
